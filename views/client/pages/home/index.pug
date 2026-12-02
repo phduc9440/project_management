@@ -10,7 +10,9 @@ block main
         .container
             .hero-content
                 .hero-text
-                    .hero-badge Khuyến mãi hôm nay
+                    .hero-badge
+                        i.fas.fa-bolt
+                        | Khuyến mãi hôm nay
                     h1.hero-title Mua sắm thông minh,
                         br
                         span.hero-highlight Tiết kiệm tối đa
@@ -23,8 +25,20 @@ block main
                             | Xem tất cả
                             i.fas.fa-arrow-right
 
-                .hero-image
-                    img(src="/images/hero-banner.png" alt="ShopVN Banner")
+                .hero-visual
+                    if (productsFeatured && productsFeatured.length >= 3)
+                        .hero-collage
+                            each item, i in productsFeatured.slice(0, 3)
+                                a.hero-tile(href=`/products/detail/${item.slug}` class=`hero-tile-${i + 1}`)
+                                    img(src=item.thumbnail alt=item.title loading="eager" onerror="this.onerror=null;this.style.visibility='hidden';")
+                                    span.hero-tile-label
+                                        span.hero-tile-name #{item.title}
+                                        span.hero-tile-price #{item.priceNew}$
+                        .hero-sticker
+                            strong -50%
+                            span đơn đầu
+                    else
+                        img.hero-fallback(src="/images/hero-banner.png" alt="")
 
     //- ===== FEATURES STRIP =====
     section.features-strip

@@ -1,10 +1,10 @@
 /* =====================================================
    ADMIN PANEL — Modern Dark Theme
-   Font: Inter (Google Fonts)
+   Font: Be Vietnam Pro (Google Fonts)
    Primary: #0f766e | Dark: #10201c | Surface: #1a2b26
    ===================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
 
 :root {
   --primary: #0f766e;
@@ -47,7 +47,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
   background: var(--bg-muted);
   color: var(--text-primary);
   font-size: 14px;
@@ -396,7 +396,7 @@ a.badge-danger:hover  { background: rgba(239,68,68,.22);  }
   border: 1.5px solid var(--border);
   border-radius: var(--radius-sm);
   font-size: 14px;
-  font-family: 'Inter', sans-serif;
+  font-family: inherit;
   color: var(--text-primary);
   background: #fff;
   transition: var(--transition);
@@ -715,7 +715,7 @@ input[name="position"]:focus {
   --shadow-sm: none;
   --shadow-md: 0 1px 0 rgba(16,32,28,.05);
   --shadow-primary: none;
-  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Be Vietnam Pro', system-ui, sans-serif;
 }
 h1, h2, h3, .page-header h1, .stat-value, .auth-card h1, .header .inner-logo a { font-family: var(--font-display); letter-spacing: -.02em; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

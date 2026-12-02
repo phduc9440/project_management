@@ -14,7 +14,7 @@ module.exports.index = async (req, res) => {
     // console.log(products);
 
     res.render("client/pages/products/index", {
-        pageTitle: "Danh sach san pham",
+        pageTitle: "Tất cả sản phẩm",
         products: newProducts
     });
 }

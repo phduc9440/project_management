@@ -12,13 +12,13 @@ block main
     
         .row
             each user in users
-                .col-6
+                .col-md-6
                     div(class="box-user add")
                         div(class="inner-avatar")
-                            img(
-                                src=(user.avatar ? user.avatar : "https://robohash.org/hicveldicta.png")
-                                alt=user.fullName
-                            )
+                            if (user.avatar)
+                                img(src=user.avatar alt=user.fullName)
+                            else
+                                | #{user.fullName.charAt(0).toUpperCase()}
                         div(class="inner-info")
                             div(class="inner-name") #{user.fullName}
                             div(class="inner-buttons")

@@ -5,8 +5,10 @@ header.header
         .header-inner
             //- LOGO
             .header-logo
-                a(href="/")
-                    img(src=settingGeneral.logo alt="ShopVN" onerror="this.onerror=null;this.src=settingGeneral.logo")
+                a.brand(href="/" aria-label="Trang chủ")
+                    span.brand-mark
+                        i.fas.fa-bag-shopping
+                    span.brand-name #{(settingGeneral && settingGeneral.websiteName) || "ShopVN"}
 
             //- SEARCH BAR
             .header-search

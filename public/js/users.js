@@ -77,13 +77,13 @@ socket.on("SERVER_RETURN_INFO_ACCEPT_FRIEND", (data) => {
         // vẽ user ra giao diên
         if (userId == data.userId) {
             const newBoxUser = document.createElement("div");
-            newBoxUser.classList.add("col-6");
+            newBoxUser.classList.add("col-md-6");
             newBoxUser.setAttribute("user-id", data.infoUserA._id);
 
             newBoxUser.innerHTML = `
                 <div class="box-user">
                     <div class="inner-avatar">
-                        <img src=${data.infoUserA.avatar ? data.infoUserA.avatar : "https://robohash.org/hicveldicta.png"} alt=${data.infoUserA.fullName}>
+                        ${data.infoUserA.avatar ? `<img src="${data.infoUserA.avatar}" alt="${data.infoUserA.fullName}">` : data.infoUserA.fullName.charAt(0).toUpperCase()}
                     </div>
                     <div class="inner-info">
                         <div class="inner-name">${data.infoUserA.fullName}</div>

@@ -7,26 +7,26 @@ const productHelper = require("../../helpers/product");
 module.exports.index = async (req, res) => {
     const cartId = req.cookies.cartId;
 
-    const cart = await Cart.findOne({
-        _id: cartId,
-    });
+    const cart = (cartId && await Cart.findOne({ _id: cartId })) || { products: [] };
 
-    if (cart.products.length > 0) {
-        for (const item of cart.products) {
-            const productId = item.product_id;
+    const products = [];
+    for (const item of cart.products) {
+        const productInfo = await Product.findOne({
+            _id: item.product_id,
+        });
 
-            const productInfo = await Product.findOne({
-                _id: productId,
-            });
+        // Bỏ qua sản phẩm đã bị xoá khỏi hệ thống
+        if (!productInfo) continue;
 
-            productInfo.priceNew = productHelper.priceNewProduct(productInfo);
+        productInfo.priceNew = productHelper.priceNewProduct(productInfo);
 
-            item.productInfo = productInfo;
-            item.totalPrice = item.quantity * productInfo.priceNew;
-        }
+        item.productInfo = productInfo;
+        item.totalPrice = item.quantity * productInfo.priceNew;
+        products.push(item);
     }
 
-    cart.totalPrice = cart.products.reduce((sum, item) => sum + item.totalPrice, 0);
+    cart.products = products;
+    cart.totalPrice = products.reduce((sum, item) => sum + item.totalPrice, 0);
 
     res.render("client/pages/cart/index", {
         pageTitle: "Giỏ hàng",
@@ -70,7 +70,7 @@ module.exports.addPost = async (req, res) => {
     }
 
 
-    req.flash("success", "thêm sản phẩm vào giỏ hàng thành công");
+    req.flash("success", "Đã thêm sản phẩm vào giỏ hàng");
 
     res.redirect("back");
 }

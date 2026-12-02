@@ -1,7 +1,42 @@
+- const siteName = (settingGeneral && settingGeneral.websiteName) || "ShopVN";
 footer.footer
     .container
-        .row
-            .col-12
-                p
-                    i.fas.fa-copyright(style="margin-right:6px;opacity:.7;")
-                    | #{settingGeneral.copyright}
+        .footer-grid
+            .footer-brand
+                a.brand.brand-light(href="/")
+                    span.brand-mark
+                        i.fas.fa-bag-shopping
+                    span.brand-name #{siteName}
+                p.footer-about Mua sắm dễ dàng, giá tốt mỗi ngày. Giao hàng nhanh trên toàn quốc, đổi trả trong 30 ngày.
+
+            .footer-col
+                h4.footer-heading Mua sắm
+                a(href="/") Trang chủ
+                a(href="/products") Tất cả sản phẩm
+                a(href="/cart") Giỏ hàng
+                a(href="/search") Tìm kiếm
+
+            .footer-col
+                h4.footer-heading Tài khoản
+                a(href="/user/login") Đăng nhập
+                a(href="/user/register") Đăng ký
+                a(href="/user/info") Thông tin cá nhân
+                a(href="/users/friends") Bạn bè
+
+            .footer-col
+                h4.footer-heading Liên hệ
+                if (settingGeneral && settingGeneral.phone)
+                    span
+                        i.fas.fa-phone
+                        | #{settingGeneral.phone}
+                if (settingGeneral && settingGeneral.email)
+                    span
+                        i.fas.fa-envelope
+                        | #{settingGeneral.email}
+                if (settingGeneral && settingGeneral.address)
+                    span
+                        i.fas.fa-location-dot
+                        | #{settingGeneral.address}
+
+        .footer-bottom
+            span #{(settingGeneral && settingGeneral.copyright) || `© ${new Date().getFullYear()} ${siteName}`}

@@ -2,61 +2,78 @@ extends ../../layouts/default.pug
 include ../../mixins/box-head.pug
 
 block main
-  .container.my-3
+  .container.page-section
     .row
         .col-12
             +box-head("Giỏ hàng")
 
-    .row
-        .col-12
-            table(class="table table-bordered" cart)
-                thead
-                    tr
-                    th STT
-                    th Ảnh
-                    th Tên
-                    th Giá
-                    th Số lượng
-                    th Tổng tiền
-                    th Hành động
-                tbody
-                    if (cartDetail.products.length > 0)
-                        each product, index in cartDetail.products
+    if (cartDetail.products.length > 0)
+        .row
+            .col-lg-8.mb-4
+                .cart-card
+                    table(class="table cart-table mb-0" cart)
+                        thead
                             tr
-                                td #{index + 1}
-                                td
-                                    img(
-                                        src=product.productInfo.thumbnail
-                                        alt=product.productInfo.title
-                                        width="80px"
-                                    )
-                                td
-                                    a(
-                                        href=`/products/detail/${product.productInfo.slug}`
-                                    ) #{product.productInfo.title}
-                                td #{product.productInfo.priceNew}$
-                                td
-                                    input(
-                                        type="number"
-                                        name="quantity"
-                                        value=product.quantity
-                                        min="1"
-                                        product-id=product.product_id
-                                        style="width: 60px"
-                                    )
-                                td #{product.totalPrice}$
-                                td
-                                    a(
-                                        href=`/cart/delete/${product.product_id}`
-                                        class="btn btn-danger"
-                                    ) Xóa
-                    else
-                        p Chưa có sản phẩm nào trong giỏ hàng.
-        
-            if(cartDetail.products.length > 0)
-                h3(class="text-right") Tổng đơn hàng: #{cartDetail.totalPrice}$
-            
-                div(class="text-right mt-3")
-                    a(href="/checkout" class="btn btn-success") TIẾN HÀNH ĐẶT HÀNG
+                                th Sản phẩm
+                                th.text-right Đơn giá
+                                th.text-center Số lượng
+                                th.text-right Thành tiền
+                                th
+                        tbody
+                            each product in cartDetail.products
+                                tr
+                                    td
+                                        .cart-product
+                                            img(
+                                                src=product.productInfo.thumbnail
+                                                alt=product.productInfo.title
+                                            )
+                                            a(href=`/products/detail/${product.productInfo.slug}`) #{product.productInfo.title}
+                                    td.text-right #{product.productInfo.priceNew}$
+                                    td.text-center
+                                        input.cart-qty(
+                                            type="number"
+                                            name="quantity"
+                                            value=product.quantity
+                                            min="1"
+                                            product-id=product.product_id
+                                            aria-label="Số lượng"
+                                        )
+                                    td.text-right.cart-line-total #{product.totalPrice}$
+                                    td.text-right
+                                        a.cart-remove(
+                                            href=`/cart/delete/${product.product_id}`
+                                            title="Xoá khỏi giỏ"
+                                            aria-label="Xoá khỏi giỏ"
+                                        )
+                                            i.fas.fa-trash-can
 
-    script(src="/js/cart.js") 
+            .col-lg-4.mb-4
+                .cart-summary
+                    h3.cart-summary-title Tóm tắt đơn hàng
+                    .cart-summary-row
+                        span Tạm tính
+                        span #{cartDetail.totalPrice}$
+                    .cart-summary-row
+                        span Phí vận chuyển
+                        span.text-success Miễn phí
+                    .cart-summary-total
+                        span Tổng cộng
+                        strong #{cartDetail.totalPrice}$
+                    a.btn-ui.btn-ui-primary.btn-ui-block(href="/checkout")
+                        | Tiến hành đặt hàng
+                        i.fas.fa-arrow-right
+                    a.cart-continue(href="/products")
+                        i.fas.fa-arrow-left
+                        | Tiếp tục mua sắm
+    else
+        .empty-state
+            .empty-state-icon
+                i.fas.fa-cart-shopping
+            h2 Giỏ hàng của bạn đang trống
+            p Hãy khám phá các sản phẩm và thêm món bạn thích vào giỏ nhé.
+            a.btn-ui.btn-ui-primary(href="/products")
+                i.fas.fa-bag-shopping
+                | Mua sắm ngay
+
+  script(src="/js/cart.js")
